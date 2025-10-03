@@ -1,0 +1,64 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/_layout}">
+<body>
+    <div layout:fragment="content">
+        <div class="row g-3">
+            
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="card shadow-sm border-0 cua-category-card"> 
+                    
+                    <div class="card-header bg-primary text-white fw-bold">
+                        <i class="fas fa-bars me-2"></i> DANH MỤC SẢN PHẨM </div>
+                    
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a th:href="@{/product/list}" class="text-decoration-none text-dark">
+                                <i class="fas fa-box me-2 text-primary"></i> Xem tất cả
+                            </a>
+                        </li>
+                        
+                        <li th:each="c : ${categories}" class="list-group-item">
+                            <a th:href="@{/product/list-by-category/{id}(id=${c.id})}" 
+                               th:text="${c.name}" 
+                               class="text-decoration-none text-dark d-block py-1 category-item">
+                                Tên Danh Mục
+                            </a>
+                        </li>
+                        
+                        <li class="list-group-item">
+                            <a href="#" class="text-decoration-none text-dark d-block py-1 category-item">Cá Cảnh</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="#" class="text-decoration-none text-dark d-block py-1 category-item">Thức Ăn</a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="#" class="text-decoration-none text-dark d-block py-1 category-item">Phụ Kiện</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="mb-4">
+                    <img src="https://via.placeholder.com/1200x500/87CEEB/FFFFFF?text=CUA+AQUARIUM+Banner+Trang+Chủ" class="img-fluid rounded shadow" alt="Banner Trang Chủ">
+                </div>
+
+                <h3 class="mt-4 mb-3 border-bottom pb-2">Sản Phẩm Mới Nhất</h3>
+                <div class="row">
+                    <div th:each="p : ${products}" class="col-6 col-md-4 col-xl-3 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <img th:src="${p.imageUrl}" class="card-img-top" alt="Ảnh sản phẩm" style="height: 200px; object-fit: cover;">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title text-primary" th:text="${p.name}">Tên Sản Phẩm</h5>
+                                <p class="card-text text-danger fw-bold mt-auto" th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT') + ' VND'}">Giá</p>
+                                <a th:href="@{/product/detail/{id}(id=${p.id})}" class="btn btn-sm btn-outline-primary mt-2">Xem chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

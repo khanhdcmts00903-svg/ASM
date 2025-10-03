@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/_layout}">
+<head>
+    <title>Giỏ hàng</title>
+</head>
+<body>
+    <div layout:fragment="content" class="container">
+        <h2 class="mt-4 mb-4 border-bottom pb-2 text-primary">
+            <i class="fas fa-shopping-cart me-2"></i> Giỏ hàng của bạn
+        </h2>
+        
+        <div th:if="${cartItems.isEmpty()}" class="alert alert-warning text-center">
+            Giỏ hàng của bạn đang trống. 
+            <a th:href="@{/}" class="alert-link">Tiếp tục mua sắm</a>.
+        </div>
+
+        <div th:unless="${cartItems.isEmpty()}" class="row">
+            <div class="col-lg-8">
+                <form th:action="@{/cart/update}" method="post">
+                    <table class="table table-bordered align-middle bg-white shadow-sm">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col" style="width: 100px;">Ảnh</th>
+                                <th scope="col">Tên sản phẩm</th>
+                                <th scope="col">Đơn giá</th>
+                                <th scope="col" style="width: 150px;">Số lượng</th>
+                                <th scope="col">Thành tiền</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item, stat : ${cartItems}">
+                                <td th:text="${stat.index + 1}">1</td>
+                                <td>
+                                    <img th:src="${item.product.imageUrl}" alt="Ảnh" style="width: 80px; height: 80px; object-fit: cover;">
+                                </td>
+                                <td th:text="${item.product.name}">Laptop XYZ</td>
+                                <td th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT') + ' VND'}">1,500,000 VND</td>
+                                <td>
+                                    <input type="hidden" name="id" th:value="${item.product.id}">
+                                    
+                                    <input type="number" name="quantity" 
+                                           th:value="${item.quantity}" 
+                                           min="0" class="form-control form-control-sm text-center" 
+                                           onchange="this.form.submit()">
+                                </td>
+                                <td class="text-danger fw-bold" th:text="${#numbers.formatDecimal(item.amount, 0, 'COMMA', 0, 'POINT') + ' VND'}">3,000,000 VND</td>
+                                <td>
+                                    <a th:href="@{/cart/remove/{id}(id=${item.product.id})}" class="btn btn-sm btn-danger" title="Xóa khỏi giỏ">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <a th:href="@{/cart/clear}" class="btn btn-warning mt-3 me-2">
+                         <i class="fas fa-trash-restore me-1"></i> Xóa hết giỏ hàng
+                    </a>
+                    
+                </form>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-success text-white fw-bold">TỔNG KẾT ĐƠN HÀNG</div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Số lượng sản phẩm khác nhau:</span>
+                            <span class="fw-bold" th:text="${cartService.getCount()}">4</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Tổng tiền hàng:</span>
+                            <span class="fw-bold text-danger" th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT') + ' VND'}">10,000,000 VND</span>
+                        </div>
+                        <hr>
+                        <a href="#" class="btn btn-primary w-100 fw-bold">TIẾN HÀNH THANH TOÁN</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

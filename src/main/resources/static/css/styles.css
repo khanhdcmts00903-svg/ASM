@@ -1,0 +1,37 @@
+/* src/main/resources/static/css/styles.css */
+
+:root {
+    --cua-primary: #0d6efd; /* Màu xanh dương chủ đạo */
+}
+
+/* Định dạng cho Card Danh mục */
+.cua-category-card .card-header {
+    background-color: var(--cua-primary) !important;
+    color: white;
+    font-size: 1.1rem;
+    padding: 12px 15px; /* Thêm padding cho đẹp */
+}
+
+/* Định dạng cho các mục trong danh mục */
+.cua-category-card .list-group-item {
+    border-left: none;
+    border-right: none;
+    padding: 10px 15px;
+    transition: background-color 0.2s ease;
+}
+
+/* Hiệu ứng Hover cho các mục danh mục */
+.cua-category-card .list-group-item:hover {
+    background-color: #e9ecef; /* Màu nền khi hover */
+}
+
+/* Định dạng cho liên kết bên trong */
+.cua-category-card .list-group-item a {
+    font-weight: 500;
+    color: #343a40 !important; /* Đảm bảo màu chữ tối */
+    transition: color 0.2s ease;
+}
+
+.cua-category-card .list-group-item:hover a {
+    color: var(--cua-primary) !important; /* Đổi màu chữ sang màu chủ đạo khi hover */
+}

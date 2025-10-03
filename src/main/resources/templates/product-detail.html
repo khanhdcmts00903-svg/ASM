@@ -1,0 +1,23 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/_layout}">
+<body>
+    <div layout:fragment="content">
+        <div class="row">
+            <div class="col-md-6">
+                <img th:src="${product.imageUrl}" class="img-fluid" th:alt="${product.name}">
+            </div>
+            <div class="col-md-6">
+                <h1 th:text="${product.name}">Tên Sản Phẩm</h1>
+                
+                <h2 class="text-danger" th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT') + ' USD'}">Giá tiền</h2>
+                
+                <h3>Mô tả</h3>
+                <p th:text="${product.description}">Đây là mô tả chi tiết của sản phẩm.</p>
+                
+                <button class="btn btn-success btn-lg">Thêm vào giỏ hàng</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
